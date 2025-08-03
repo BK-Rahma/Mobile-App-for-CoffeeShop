@@ -1,0 +1,458 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="#F8F6F4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <!-- Partie Supérieure avec l'Image de fond -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="284dp">
+
+            <!-- Image en arrière-plan -->
+            <ImageView
+                android:id="@+id/background_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitXY"
+                android:src="@drawable/testtt" />
+
+            <!-- Contenu superposé -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <!-- Texte de Bienvenue -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Good Morning"
+                    android:textColor="#FFFFFF"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="Grab your finest coffee this morning"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp" />
+
+                <!-- Barre de Recherche -->
+                <EditText
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/edittext_bg"
+                    android:drawableStart="@drawable/search_icon"
+                    android:hint="Search anything"
+                    android:paddingStart="12dp"
+                    android:textColorHint="@color/white"
+                    android:textSize="16sp" />
+            </LinearLayout>
+        </RelativeLayout>
+
+        <!-- Boutons de Filtre -->
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:layout_marginTop="16dp"
+            android:layout_marginStart="16dp">
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#DDDDDD"
+                android:onClick="LatteJus"
+                android:text="Latte and Jus"
+                android:textColor="#000" />
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#FFA500"
+                android:onClick="frapp"
+                android:text="Frappucciono"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#DDDDDD"
+                android:text="Cake"
+                android:textColor="#000" />
+        </LinearLayout>
+
+        <!-- Section Populaire avec lien See all -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Popular"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:paddingStart="16dp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:onClick="onSeeAllClicked"
+                android:paddingEnd="16dp"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:minHeight="48dp"
+                android:text="See all"
+                android:textColor="#FFA500"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        <!-- Cartes des Produits -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="249dp"
+            android:orientation="horizontal"
+            android:padding="16dp">
+
+            <!-- Carte Cappuccino -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="238dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="129dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/icedcaffee" />
+
+                <TextView
+                    android:id="@+id/icedCofeePrinci"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:onClick="onItemClick"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="Iced Coffe"
+                    android:textStyle="bold" />
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="with milk"
+                    android:textColor="#8A8A8A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="11 dt"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="238dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="129dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/frappuccinopistachio" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="43dp"
+                    android:paddingTop="4dp"
+                    android:text="Frappuccino Pistachio"
+                    android:textStyle="bold" />
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="16 dt"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Carte Espresso -->
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="239dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="113dp"
+                    android:layout_height="129dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/cheesecakeframboise" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="Cheese Cake"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Framboise"
+                    android:textColor="#8A8A8A" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="10 dt"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Section Available Offers avec See all -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="37dp"
+            android:layout_marginTop="16dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="16dp"
+                android:text="Available Offers"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentEnd="true"
+                android:onClick="onSeeAllClicked"
+                android:paddingEnd="16dp"
+                android:paddingStart="16dp"
+                android:paddingTop="8dp"
+                android:paddingBottom="8dp"
+                android:minWidth="48dp"
+                android:minHeight="48dp"
+                android:text="See all"
+                android:textColor="#FFA500"
+                android:textStyle="bold" />
+
+        </RelativeLayout>
+
+        <!-- Cartes des Offres -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="212dp"
+            android:orientation="horizontal"
+            android:padding="8dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="175dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="116dp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/pub" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="20dp"
+                    android:paddingTop="4dp"
+                    android:text="Iced Coffe + Iced Americano"
+                    android:textStyle="bold" />
+
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="30%"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="175dp"
+                android:layout_weight="1"
+                android:background="#FFFFFF"
+                android:elevation="4dp"
+                android:orientation="vertical"
+                android:padding="8dp">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="118dp">
+
+                    <ImageView
+                        android:layout_width="90dp"
+                        android:layout_height="116dp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/chemex" />
+
+                    <!-- Deuxième image superposée -->
+                    <ImageView
+                        android:id="@+id/logoOverlayImage"
+                        android:layout_width="90dp"
+                        android:layout_height="116dp"
+                        android:layout_marginLeft="92dp"
+                        android:scaleType="fitXY"
+                        android:src="@drawable/tartepistachefromboise" />
+                </FrameLayout>
+
+
+                <TextView
+                    android:layout_width="168dp"
+                    android:layout_height="20dp"
+                    android:paddingTop="4dp"
+                    android:text="Black Friday:Coffe+Cake"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:paddingTop="4dp"
+                    android:text="50%"
+                    android:textColor="#FFA500"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
+        <!-- Bottom Navigation Bar -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="70dp"
+            android:background="#FFFFFF"
+            android:elevation="8dp">
+
+            <!-- Barre de Navigation Inférieure -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="70dp"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:weightSum="4">
+
+                <!-- Icône Home -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="83dp"
+                        android:layout_height="37dp"
+                        android:src="@drawable/home_icon" />
+                </LinearLayout>
+
+                <!-- Icône Profil -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_marginRight="40dp"
+                        android:layout_width="43dp"
+                        android:layout_height="37dp"
+                        android:src="@drawable/profile_icon" />
+                </LinearLayout>
+
+                <!-- Espace pour FloatingActionButton -->
+
+
+                <!-- Icône Cartes -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="37dp"
+                        android:layout_marginLeft="40dp"
+                        android:src="@drawable/cards_icon" />
+                </LinearLayout>
+
+                <!-- Icône Paramètres -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:gravity="center">
+
+                    <ImageView
+                        android:layout_width="34dp"
+                        android:layout_height="37dp"
+                        android:src="@drawable/settings_icon" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- FloatingActionButton pour le bouton central -->
+            <com.google.android.material.floatingactionbutton.FloatingActionButton
+                android:id="@+id/fab_cart"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:src="@drawable/panier_icon"
+                android:tint="#FFFFFF"
+                app:backgroundTint="#FFA500"
+                android:contentDescription="Go to cart"
+                android:layout_centerInParent="true"
+                android:elevation="12dp" />
+        </RelativeLayout>
+
+    </LinearLayout>
+
+</ScrollView>
